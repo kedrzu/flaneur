@@ -1,3 +1,4 @@
+import { immutable } from '@nzyme/utils/immutable.js';
 import { waitUntil } from '@nzyme/utils/waitUntil.js';
 
 import {
@@ -33,7 +34,7 @@ export interface LeakPage {
      * Expressions evaluated once before reading, each on its own, the way the agent would read the page. The rebrowser
      * page names them as what triggers its checks of the client's own evaluation.
      */
-    prepare: string[];
+    prepare: readonly string[];
     /** Evaluates to the page's raw results as JSON, or `null` while the page is still running its checks. */
     read: string;
     reduce(raw: unknown): LeakReading;
@@ -50,7 +51,7 @@ const VERDICT_VALUES: readonly LeakVerdict[] = ['pass', 'fail', 'unknown'];
  * The fingerprint test pages (stealth-browsing D6). Every `read` was written against the page's live DOM on 2026-11-15, from a
  * plain headless Chromium and a headed Chrome; a page that changes its DOM reads as `unknown` with the error.
  */
-export const LEAK_PAGES: LeakPage[] = [
+export const LEAK_PAGES = immutable<LeakPage[]>([
     {
         page: 'sannysoft',
         url: 'https://bot.sannysoft.com/',
@@ -150,7 +151,7 @@ export const LEAK_PAGES: LeakPage[] = [
         })()`,
         reduce: reduceDeviceAndBrowserInfo,
     },
-];
+]);
 
 /**
  * The leak probe (stealth-browsing D6): opens every test page once, waits until it has finished its checks and reads its

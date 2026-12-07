@@ -29,7 +29,7 @@ const PACE_REFUSALS = [
         pattern: /(\S+) blocked or challenged the browser twice in a short time, so acting on it is stopped/,
         reason: 'stopped after two blocks',
     },
-];
+] as const;
 
 /**
  * Classifies a failed journey from the error and what the page showed when it failed (`null` when the page could not

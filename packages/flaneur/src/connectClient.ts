@@ -80,9 +80,9 @@ const PARSE_ERROR = -32_700;
  * How a client's page is created: Chrome activates itself for a page in the foreground, which on macOS also switches
  * to the desktop its window is on.
  */
-const BACKGROUND_PAGE = { newWindow: true, background: true };
+const BACKGROUND_PAGE = { newWindow: true, background: true } as const;
 /** The target lifecycle events a client gets for the targets it sees once it discovers targets. */
-const TARGET_EVENTS = new Set([
+const TARGET_EVENTS: ReadonlySet<string> = new Set([
     'Target.targetCreated',
     'Target.targetInfoChanged',
     'Target.targetDestroyed',

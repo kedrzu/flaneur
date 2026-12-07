@@ -3,13 +3,15 @@ import { existsSync } from 'node:fs';
 import { chmod, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { immutable } from '@nzyme/utils/immutable.js';
+
 const VERSION = '0.43.0';
 
 /** The macOS builds of the pinned agent-browser release, by `process.arch`, with their SHA-256 as the release lists them. */
-const PINNED: Record<string, { target: string; sha256: string } | undefined> = {
+const PINNED = immutable<Record<string, { target: string; sha256: string } | undefined>>({
     arm64: { target: 'darwin-arm64', sha256: '05338a8eeddf0b3f9ebf0c87a6c21aedc10685608c68618e1a8483c43eae9c3f' },
     x64: { target: 'darwin-x64', sha256: '49a5ab27297213c1bc0005701a6a4542399abfc9d2cb7520ab519ebb94b8b13d' },
-};
+});
 
 /**
  * Downloads the pinned agent-browser into `stateFolder` unless it is there, verifies its checksum, and resolves with the

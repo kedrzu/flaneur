@@ -8,6 +8,52 @@
     // this one, ignore list included, for its subtree — so this repo's runs also pass
     // `--disable-nested-config`.
     "extends": ["./node_modules/@nzyme/eslint/oxlintrc.json"],
+    "rules": {
+        // Repeats the preset's list, because options set here replace it rather than add to it, plus
+        // `playwright/test`: this repo imports Playwright through the `playwright` package, whose
+        // `test.extend` returns a new test object and keeps nothing.
+        "nzyme/no-module-state": [
+            "error",
+            {
+                "externalPackages": [
+                    "@playwright/test",
+                    "fast-xml-parser",
+                    "node:path",
+                    "node:url",
+                    "playwright/test",
+                    "remark",
+                    "vue#defineComponent"
+                ]
+            }
+        ]
+    },
+    "overrides": [
+        {
+            // Process entry points: each runs as its own process, so its top level is that process's
+            // `main` rather than state a module shares between tests. The native host is started by
+            // Chrome; the service worker and the options page are the extension's own entries, and
+            // Chrome wakes the worker only for listeners registered synchronously at its top level.
+            "files": [
+                "scripts/**",
+                "packages/*/scripts/**",
+                "packages/flaneur/bin/**",
+                "packages/flaneur/src/cli.ts",
+                "packages/flaneur/src/nativeHost.ts",
+                "packages/chrome-extension/src/serviceWorker.ts",
+                "packages/chrome-extension/src/options.ts",
+                "packages/eval/src/stealthEval.ts",
+                "packages/eval/src/sites/sitesHistory.ts"
+            ],
+            "rules": { "nzyme/no-module-state": "off" }
+        },
+        {
+            // clipanion reads a command's metadata from static fields its `Command` base declares
+            // mutable (`static paths?: string[][]`, `static usage?: Usage`), so a subclass can make
+            // them neither `readonly` nor of a readonly type. Nothing writes them after declaration.
+            "files": ["packages/flaneur/src/ServeCommand.ts", "packages/flaneur/src/SetupCommand.ts"],
+            "rules": { "nzyme/no-module-state": "off" }
+        }
+    ],
     // Oxlint already skips gitignored paths on its own, so only what no `.gitignore` covers is
     // listed here.
     "ignorePatterns": [

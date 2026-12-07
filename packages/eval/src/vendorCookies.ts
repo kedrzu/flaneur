@@ -44,7 +44,7 @@ const VENDOR_COOKIES = [
     'visid_incap_*',
     'incap_ses_*',
     'reese84',
-];
+] as const;
 
 /**
  * The names among `names` that are a protection vendor's cookies, each once, in order.

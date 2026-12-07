@@ -14,7 +14,7 @@ const QUERIES = [
     'kurs euro',
     'najlepsze buty do biegania',
     'rozkład jazdy pkp',
-];
+] as const;
 
 /**
  * Google Search, many times in a row: six searches, each with a result opened and left with Back. A `/sorry/` page

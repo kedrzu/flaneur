@@ -6,7 +6,7 @@ import type { Page } from 'playwright/test';
 const WHEEL_STEP_PX = 320;
 
 /** The turns of the wheel a reading takes: down the page, then a little back up. */
-const WHEEL_TURNS = [1, 1, 1, 1, -1];
+const WHEEL_TURNS = [1, 1, 1, 1, -1] as const;
 
 /** The pause between turns: the time a person reads what the turn brought into view. */
 const READ_PAUSE_MS = 900;

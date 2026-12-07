@@ -41,8 +41,6 @@ const HOST_NAME = 'com.flaneur.own_chrome';
 /** The longest socket path, without the trailing NUL: `sun_path` holds 104 bytes on macOS, 108 on Linux. */
 const MAX_SOCKET_PATH_BYTES = process.platform === 'darwin' ? 103 : 107;
 
-const execFileAsync = promisify(execFile);
-
 /**
  * Registers the native messaging host for the flaneur extension. Copies the host into `<dataDir>/own-chrome`, a folder
  * only the user may enter, and writes its manifest: in every browser's user data folder (macOS, Linux) or under every
@@ -79,6 +77,7 @@ export async function registerNativeHost(options: RegisterNativeHostOptions): Pr
         await writeFile(batchPath, `@"${process.execPath}" "${scriptPath}" %*\r\n`);
         const manifestPath = path.join(hostDir, `${HOST_NAME}.json`);
         await writeFile(manifestPath, JSON.stringify({ ...manifest, path: batchPath }, null, 4));
+        const execFileAsync = promisify(execFile);
         const registeredIn = await registerEverywhere(registryKeys, logger, async registryKey => {
             const key = `${registryKey}\\${HOST_NAME}`;
             await execFileAsync('reg', ['add', key, '/ve', '/t', 'REG_SZ', '/d', manifestPath, '/f']);

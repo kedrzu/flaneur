@@ -45,7 +45,7 @@ export const RECAPTCHA_V2_URL = 'https://www.google.com/recaptcha/api2/demo';
  * to a person in their own Chrome on the eval's home IP too, so a `challenged` here then measured the IP, not flaneur.
  * Both projects annotate the check with it.
  */
-export const RECAPTCHA_V2_IP_NOTE: TestDetailsAnnotation = {
+export const RECAPTCHA_V2_IP_NOTE: Readonly<TestDetailsAnnotation> = {
     type: 'ip-dependent',
     description:
         "The checkbox's verdict follows the IP's reputation: a person's own Chrome on the eval's IP got the image challenge too (2026-11-23).",
@@ -53,7 +53,7 @@ export const RECAPTCHA_V2_IP_NOTE: TestDetailsAnnotation = {
 const NOWSECURE_URL = 'https://nowsecure.nl/';
 
 /** 2captcha's reCAPTCHA v3 demo: "Check" verifies a fresh token on its server and shows the response, score included. */
-const twocaptchaV3: CaptchaCheck = {
+const twocaptchaV3: Readonly<CaptchaCheck> = {
     name: '2captcha reCAPTCHA v3',
     vendor: 'reCAPTCHA',
     url: TWOCAPTCHA_V3_URL,
@@ -77,7 +77,7 @@ const twocaptchaV3: CaptchaCheck = {
 };
 
 /** antcpt's reCAPTCHA v3 demo, which scores the page load and prints "Your score is: 0.9". */
-const antcptV3: CaptchaCheck = {
+const antcptV3: Readonly<CaptchaCheck> = {
     name: 'antcpt reCAPTCHA v3',
     vendor: 'reCAPTCHA',
     url: ANTCPT_V3_URL,
@@ -101,7 +101,7 @@ const antcptV3: CaptchaCheck = {
  * Google's reCAPTCHA v2 demo: the checkbox ticks for a browser it trusts and opens an image challenge otherwise. The
  * challenge is not solved and the form is not submitted.
  */
-const recaptchaV2: CaptchaCheck = {
+const recaptchaV2: Readonly<CaptchaCheck> = {
     name: 'Google reCAPTCHA v2 checkbox',
     vendor: 'reCAPTCHA',
     url: RECAPTCHA_V2_URL,
@@ -121,7 +121,7 @@ const recaptchaV2: CaptchaCheck = {
 };
 
 /** nowsecure.nl, a page behind Cloudflare's managed challenge set to challenge every visitor it does not trust. */
-const nowsecure: CaptchaCheck = {
+const nowsecure: Readonly<CaptchaCheck> = {
     name: 'nowsecure.nl',
     vendor: 'Cloudflare',
     url: NOWSECURE_URL,

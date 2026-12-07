@@ -53,8 +53,8 @@ interface PlanStrokeParams {
 
 /** The modifier bit of Shift in CDP's `modifiers`. */
 const SHIFT = 8;
-const SHIFT_KEY = { key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16, location: 1 };
-const ENTER: UsKey = { key: 'Enter', code: 'Enter', keyCode: 13, shift: false };
+const SHIFT_KEY = { key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16, location: 1 } as const;
+const ENTER: Readonly<UsKey> = { key: 'Enter', code: 'Enter', keyCode: 13, shift: false };
 /** Chrome refuses a key event whose text is longer. */
 const MAX_KEY_TEXT_LENGTH = 4;
 /** Up to this many characters are typed at the natural rate; a longer text is typed faster, in the same time. */
@@ -224,8 +224,11 @@ function isShifted(stroke: Stroke) {
     return stroke.type === 'key' && stroke.key.shift;
 }
 
-/** The characters of a US keyboard, each with its key. */
-function createUsKeys() {
+/**
+ * The characters of a US keyboard, each with its key.
+ * @__NO_SIDE_EFFECTS__
+ */
+function createUsKeys(): ReadonlyMap<string, UsKey> {
     const keys = new Map<string, UsKey>();
     for (let index = 0; index < 26; index++) {
         const lower = String.fromCodePoint(0x61 + index);

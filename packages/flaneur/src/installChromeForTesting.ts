@@ -41,8 +41,10 @@ const BASE_URL = 'https://storage.googleapis.com/chrome-for-testing-public';
 const TEMP_PREFIX = '.install-';
 
 /** The install running for each install folder, which calls made meanwhile join. */
+// oxlint-disable-next-line nzyme/no-module-state -- installs share the cache folder on disk, so the process joins a running one rather than racing it.
 const running = new Map<string, Promise<InstalledChromeForTesting>>();
 /** The temporary folders of installs in progress in this process, which the leftover cleanup keeps. */
+// oxlint-disable-next-line nzyme/no-module-state -- the leftover cleanup sweeps the shared cache folder and must spare every install of this process.
 const working = new Set<string>();
 
 /**

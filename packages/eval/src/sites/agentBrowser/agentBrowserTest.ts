@@ -41,73 +41,84 @@ const DEFAULT_ACTION_TIMEOUT_MS = 30_000;
  * flaneur, pace and human input the `flaneur` project's Playwright drives, and fail, are classified and keep their
  * evidence as there.
  */
-export const agentBrowserTest = sitesBaseTest.extend<AgentBrowserTestFixtures, AgentBrowserWorkerFixtures>({
-    agentBrowserExecutable: [
-        // `runner` is a plain value, so depending on it sets nothing up; Playwright wants a destructured argument.
-        async ({ runner: _runner }, use) => {
-            await use(await installAgentBrowser(SITES_STATE_FOLDER));
-        },
-        { scope: 'worker' },
-    ],
+export const agentBrowserTest = createAgentBrowserTest();
 
-    // Auto, so a test that fails before its first command keeps its evidence too.
-    ab: [
-        async ({ agentBrowserExecutable, failedPage, actionTimeout }, use, testInfo) => {
-            const endpoint = process.env[SITES_ENDPOINT_VARIABLE];
-            assert(endpoint, `${SITES_ENDPOINT_VARIABLE} is not set: the global setup did not start flaneur`);
-            const session = await openAgentBrowser({
-                executable: agentBrowserExecutable,
-                endpoint,
-                session: `flaneur-sites-${randomUUID()}`,
-                actionTimeoutMs: actionTimeout || DEFAULT_ACTION_TIMEOUT_MS,
-            });
-            const { ab } = session;
-            try {
-                await use(ab);
-                testInfo.annotations.push({ type: FINAL_URL_ANNOTATION, description: await ab.url().catch(() => '') });
-                if (hasFailed(testInfo)) {
-                    await attachEvidence(testInfo, {
-                        screenshot: path => ab.screenshot(path),
-                        html: () => readHtml(ab),
-                        // The snapshot is what the journey's commands found their targets in.
-                        tree: async () => (await ab.snapshot()).text,
+/**
+ * Builds `agentBrowserTest`. Playwright's `extend` returns a new test object and keeps nothing, so the call may run at load.
+ * @__NO_SIDE_EFFECTS__
+ */
+function createAgentBrowserTest() {
+    return sitesBaseTest.extend<AgentBrowserTestFixtures, AgentBrowserWorkerFixtures>({
+        agentBrowserExecutable: [
+            // `runner` is a plain value, so depending on it sets nothing up; Playwright wants a destructured argument.
+            async ({ runner: _runner }, use) => {
+                await use(await installAgentBrowser(SITES_STATE_FOLDER));
+            },
+            { scope: 'worker' },
+        ],
+
+        // Auto, so a test that fails before its first command keeps its evidence too.
+        ab: [
+            async ({ agentBrowserExecutable, failedPage, actionTimeout }, use, testInfo) => {
+                const endpoint = process.env[SITES_ENDPOINT_VARIABLE];
+                assert(endpoint, `${SITES_ENDPOINT_VARIABLE} is not set: the global setup did not start flaneur`);
+                const session = await openAgentBrowser({
+                    executable: agentBrowserExecutable,
+                    endpoint,
+                    session: `flaneur-sites-${randomUUID()}`,
+                    actionTimeoutMs: actionTimeout || DEFAULT_ACTION_TIMEOUT_MS,
+                });
+                const { ab } = session;
+                try {
+                    await use(ab);
+                    testInfo.annotations.push({
+                        type: FINAL_URL_ANNOTATION,
+                        description: await ab.url().catch(() => ''),
                     });
-                    failedPage.facts = await readFactsWith(expression => ab.eval(expression));
+                    if (hasFailed(testInfo)) {
+                        await attachEvidence(testInfo, {
+                            screenshot: path => ab.screenshot(path),
+                            html: () => readHtml(ab),
+                            // The snapshot is what the journey's commands found their targets in.
+                            tree: async () => (await ab.snapshot()).text,
+                        });
+                        failedPage.facts = await readFactsWith(expression => ab.eval(expression));
+                    }
+                } finally {
+                    await session.close();
                 }
-            } finally {
-                await session.close();
+            },
+            { auto: true },
+        ],
+
+        timeline: async ({ ab }, use, testInfo) => {
+            const timeline = createJourneyTimeline({
+                readUrl: () => ab.url(),
+                readCookies: () => ab.cookies(),
+                // agent-browser shows no frame tree; a challenge frame inside a subframe goes unseen here.
+                findNestedChallenges: () => Promise.resolve([]),
+            });
+            await use(timeline);
+            if (timeline.entries.length > 0) {
+                testInfo.annotations.push({ type: TIMELINE_ANNOTATION, description: JSON.stringify(timeline.entries) });
             }
         },
-        { auto: true },
-    ],
 
-    timeline: async ({ ab }, use, testInfo) => {
-        const timeline = createJourneyTimeline({
-            readUrl: () => ab.url(),
-            readCookies: () => ab.cookies(),
-            // agent-browser shows no frame tree; a challenge frame inside a subframe goes unseen here.
-            findNestedChallenges: () => Promise.resolve([]),
-        });
-        await use(timeline);
-        if (timeline.entries.length > 0) {
-            testInfo.annotations.push({ type: TIMELINE_ANNOTATION, description: JSON.stringify(timeline.entries) });
-        }
-    },
-
-    step: async ({ ab, timeline }, use, testInfo) => {
-        await use(
-            createStepRunner({
-                testInfo,
-                timeline,
-                browser: {
-                    readFacts: () => readFactsWith(expression => ab.eval(expression)),
-                    runOptional: action => ab.withActionTimeout(OPTIONAL_STEP_TIMEOUT_MS, action),
-                    isMissingTarget: error => error instanceof AgentBrowserError && error.missingTarget,
-                },
-            }),
-        );
-    },
-});
+        step: async ({ ab, timeline }, use, testInfo) => {
+            await use(
+                createStepRunner({
+                    testInfo,
+                    timeline,
+                    browser: {
+                        readFacts: () => readFactsWith(expression => ab.eval(expression)),
+                        runOptional: action => ab.withActionTimeout(OPTIONAL_STEP_TIMEOUT_MS, action),
+                        isMissingTarget: error => error instanceof AgentBrowserError && error.missingTarget,
+                    },
+                }),
+            );
+        },
+    });
+}
 
 async function readHtml(ab: AgentBrowser) {
     const html = await ab.eval('document.documentElement.outerHTML');

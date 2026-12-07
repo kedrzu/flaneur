@@ -1,3 +1,5 @@
+import { immutable } from '@nzyme/utils/immutable.js';
+
 import { MIN_REAL_TEXT, READ_PAGE_FACTS, findChallenge, parsePageFacts } from './classifyChallenge.js';
 import type { PageFacts } from './classifyChallenge.js';
 import { asArray, asNumber, asObject, asOneOf, asString, asStringArray } from './jsonShape.js';
@@ -31,7 +33,7 @@ interface PanelSite {
  * block page. Kasada has one site. Allegro, DataDome's other site, is left to the Allegro probe: DataDome flags the
  * IP once the headless control loads it, and every later Allegro reading from this connection then starts at a CAPTCHA.
  */
-const PANEL_SITES: PanelSite[] = [
+const PANEL_SITES = immutable<PanelSite[]>([
     { vendor: 'Cloudflare', url: 'https://www.indeed.com/' },
     { vendor: 'Cloudflare', url: 'https://medium.com/' },
     { vendor: 'Akamai', url: 'https://www.southwest.com/' },
@@ -40,7 +42,7 @@ const PANEL_SITES: PanelSite[] = [
     { vendor: 'HUMAN', url: 'https://www.priceline.com/' },
     { vendor: 'Kasada', url: 'https://www.realestate.com.au/buy' },
     { vendor: 'DataDome', url: 'https://www.g2.com/' },
-];
+]);
 
 /**
  * How long a challenge gets to resolve before the site counts as challenged. Indeed's Cloudflare challenge was seen

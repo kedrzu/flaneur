@@ -127,7 +127,7 @@ const CLOSE_SERVER_ERROR = 1011;
 /** How long configuring the browser, reading its own identity included, may take before it fails. */
 const START_TIMEOUT_MS = 15_000;
 /** The brand of a browser that keeps its own name: nothing is held, every target is ready at once. */
-const NO_BRAND: BrandOverride = {
+const NO_BRAND: Readonly<BrandOverride> = {
     start: () => Promise.resolve(),
     observe: () => {},
     whenBranded: () => Promise.resolve(),

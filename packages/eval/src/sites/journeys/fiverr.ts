@@ -7,7 +7,7 @@ import { submitSearch } from '../utils/submitSearch.js';
 const URL = 'https://www.fiverr.com/';
 
 /** A point on the backdrop left of the sign-up dialog, which is centred and narrower than the viewport. */
-const SIDE_OF_DIALOG = { x: 40, y: 400 };
+const SIDE_OF_DIALOG = { x: 40, y: 400 } as const;
 
 /** Fiverr behind HUMAN (`_px3`, its `px-cdn.net` client): a search and one gig. No order, no account. */
 export const fiverr = defineJourney({
