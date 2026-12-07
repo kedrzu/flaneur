@@ -41,6 +41,7 @@ function createTab(fields: Partial<chrome.tabs.Tab>): chrome.tabs.Tab {
         active: false,
         frozen: false,
         incognito: false,
+        lastAccessed: 0,
         selected: false,
         discarded: false,
         autoDiscardable: true,
