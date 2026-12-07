@@ -16,7 +16,7 @@
     },
     "devDependencies": {
         "@nzyme/tsconfig": "workspace:*",
-        "@types/chrome": "^0.1.43",
+        "@types/chrome": "^0.3.10",
         "@typescript/native-preview": "^7.0.0-dev.20260707.2"
     }
 }
