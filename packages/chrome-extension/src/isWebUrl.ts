@@ -1,5 +1,5 @@
 /** URL schemes of the web: Chrome's own pages and extensions', this one's included, stay out of flaneur's reach. */
-const WEB_PROTOCOLS = new Set(['http:', 'https:']);
+const WEB_PROTOCOLS: ReadonlySet<string> = new Set(['http:', 'https:']);
 
 /**
  * Whether flaneur may open or see a page at this URL: a web page, or a blank one.

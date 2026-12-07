@@ -65,7 +65,7 @@ const BROWSER_CONTEXT_ID = 'own-chrome-context';
 /** The id of the browser target, stable like the one of real Chrome. */
 const BROWSER_TARGET_ID = 'own-chrome-browser';
 /** Never exited as a process: there is none of ours. */
-const NO_EXIT: StealthBrowserExit = { code: null, signal: null };
+const NO_EXIT: Readonly<StealthBrowserExit> = { code: null, signal: null };
 
 /**
  * The browser-level CDP of the user's own Chrome over the extension's `channel`, for `createStealthBrowser`. The

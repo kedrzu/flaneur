@@ -1,3 +1,5 @@
+import { immutable } from '@nzyme/utils/immutable.js';
+
 import type { RunnerReadings } from './runResultFiles.js';
 import { PROBE_NAMES } from './StealthEvalTypes.js';
 import type { LeakPageResult, PanelSiteResult, ProbeName, ShopAction, ShopVisit } from './StealthEvalTypes.js';
@@ -179,7 +181,7 @@ interface InputSummary {
     pastes: number;
 }
 
-const INPUT_ROWS: { label: string; key: keyof InputSummary }[] = [
+const INPUT_ROWS = immutable<{ label: string; key: keyof InputSummary }[]>([
     { label: 'clicks', key: 'clicks' },
     { label: 'clicks with no mouse move before', key: 'clicksWithoutMove' },
     { label: 'clicks with no mouse path before', key: 'clicksWithoutPath' },
@@ -188,7 +190,7 @@ const INPUT_ROWS: { label: string; key: keyof InputSummary }[] = [
     { label: 'text fields', key: 'textFields' },
     { label: 'text fields typed with no keydowns', key: 'textWithoutKeydowns' },
     { label: 'pastes', key: 'pastes' },
-];
+]);
 
 /** Each action under its name, the second and later occurrences as `name #n`. */
 function keyActions(actions: ShopAction[]) {

@@ -128,13 +128,13 @@ const BLOCK_MEMORY_MS = 60 * MINUTE_MS;
 const MAX_HOLD_MS = 15 * SECOND_MS;
 const BLOCK_GRACE_MS = 20 * SECOND_MS;
 /** Main-document statuses that are a block. */
-const BLOCK_STATUSES = new Set([403, 429]);
+const BLOCK_STATUSES: ReadonlySet<number> = new Set([403, 429]);
 /** The commands that surely load a page, so take the site's slot when let through. */
-const LOADING_METHODS = new Set(['Page.navigate', 'Page.reload', 'Target.createTarget']);
+const LOADING_METHODS: ReadonlySet<string> = new Set(['Page.navigate', 'Page.reload', 'Target.createTarget']);
 /** The expressions agent-browser goes back and forward with; like a click, they wait but take no slot. */
-const HISTORY_STEPS = new Set(['history.back()', 'history.forward()']);
+const HISTORY_STEPS: ReadonlySet<string> = new Set(['history.back()', 'history.forward()']);
 
-const DEFAULT_MESSAGES: SitePaceMessages = {
+const DEFAULT_MESSAGES: Readonly<SitePaceMessages> = {
     paused: (site, waitMs, afterBlock, intervalMs) => {
         const why = afterBlock
             ? 'after it blocked or challenged the browser'

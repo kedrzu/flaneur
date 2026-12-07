@@ -77,7 +77,7 @@ const QUERIES = [
     'żarówka smart',
     'gra planszowa',
     'klocki konstrukcyjne',
-];
+] as const;
 
 /** The most searches a run can make: one per query. */
 export const ALLEGRO_MAX_CAP = QUERIES.length;

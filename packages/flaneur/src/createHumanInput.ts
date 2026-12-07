@@ -160,7 +160,7 @@ const TYPING_INTERVAL_MS = 90;
 const MIN_TIME_ON_PAGE_MS = 1.5 * SECOND_MS;
 const MAX_TIME_ON_PAGE_MS = 3.5 * SECOND_MS;
 /** The viewport assumed when the page does not tell its own. */
-const DEFAULT_VIEWPORT: Viewport = { width: 1280, height: 720 };
+const DEFAULT_VIEWPORT: Readonly<Viewport> = { width: 1280, height: 720 };
 /** How far from the client's point the cursor lands; with rounding to a whole pixel, within 3 px of it. */
 const MAX_AIM_ERROR_PX = 2.2;
 /** A client's point this close to the one it aimed at last is that one. */

@@ -5,7 +5,7 @@ import type { StepRunner } from '../defineJourney.js';
 import type { AgentBrowser } from './openAgentBrowser.js';
 
 /** The checkbox, found in the snapshot inside its frame: "Nie jestem robotem", "I'm not a robot". */
-const CHECKBOX = { role: 'checkbox', name: /robot/i };
+const CHECKBOX = { role: 'checkbox', name: /robot/i } as const;
 
 /** Whether the image challenge's frame shows: it is in the page from the start, hidden until reCAPTCHA wants it. */
 const CHALLENGE_SHOWN = `[...document.querySelectorAll('iframe[src*="api2/bframe"]')].some(frame => {
@@ -30,4 +30,4 @@ export const recaptchaCheckbox = {
             isTicked: async () => (await ab.findElement(CHECKBOX)).checked === true,
         });
     },
-};
+} as const;

@@ -23,22 +23,30 @@ const SHOP_FOLDER = fileURLToPath(new URL('../../../shop/', import.meta.url));
 /** Beanwright's reCAPTCHA script: cut from the served pages, so the selftest stays offline and every action records an error. */
 const RECAPTCHA_SCRIPT = /<script src="https:\/\/www\.google\.com\/recaptcha\/[^"]*"><\/script>/g;
 
-const CONTENT_TYPES: Record<string, string> = {
+const CONTENT_TYPES: Readonly<Record<string, string>> = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
 };
 
 /** `sitesTest` with a local server of the selftest's pages, one per worker. */
-export const selftestTest = sitesTest.extend<object, SelftestWorkerFixtures>({
-    selftestOrigin: [
-        // Playwright wants a destructured first argument; `runner` is a plain value, so depending on it sets nothing up.
-        async ({ runner: _runner }, use) => {
-            await serveSelftestPages(use);
-        },
-        { scope: 'worker' },
-    ],
-});
+export const selftestTest = createSelftestTest();
+
+/**
+ * Builds `selftestTest`. Playwright's `extend` returns a new test object and keeps nothing, so the call may run at load.
+ * @__NO_SIDE_EFFECTS__
+ */
+function createSelftestTest() {
+    return sitesTest.extend<object, SelftestWorkerFixtures>({
+        selftestOrigin: [
+            // Playwright wants a destructured first argument; `runner` is a plain value, so depending on it sets nothing up.
+            async ({ runner: _runner }, use) => {
+                await serveSelftestPages(use);
+            },
+            { scope: 'worker' },
+        ],
+    });
+}
 
 /**
  * Serves the selftest's pages on `127.0.0.1` while `use` runs, for a worker fixture.
