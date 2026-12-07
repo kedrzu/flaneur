@@ -47,7 +47,7 @@
         "eslint": "10.16.0",
         "eslint-plugin-package-json": "1.15.0",
         "nx": "^24.1.1",
-        "oxfmt": "0.77.0",
+        "oxfmt": "0.82.0",
         "oxlint": "1.97.0",
         "oxlint-tsgolint": "7.0.2009"
     },
