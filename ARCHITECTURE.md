@@ -64,6 +64,9 @@ the entry's `version` changes, so the skill reaches OpenCode users with a releas
   (`.claude/skills/git-workflow/SKILL.md`). A ruleset makes the pull request and the `Build` check mandatory on `main`. The nzyme pin moves with every task: `setup.sh` moves it in each worktree
   to the latest nzyme release, and the task's PR carries the bump. `.github/workflows/verify-submodules.yml`
   checks that every pin is on nzyme `main` and is the commit of a release tag.
+- **Package updates:** weekly, Tuesdays 13:00 (Europe/Warsaw), a Paseo schedule runs `/dev:update-packages` in a fresh
+  worktree and lands its own PR once CI is green; the repo's part of the run is `.claude/schedules/update-packages.md`.
+  The schedule lives in a machine's Paseo daemon, not in the repo, so it is created per machine.
 - **Agents:** `CLAUDE.md`, the skills under `.claude/skills/`.
 
 ## Decisions
