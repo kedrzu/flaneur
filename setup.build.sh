@@ -36,10 +36,12 @@ bun run build
 
 # flaneur's tests launch a real Chromium, Playwright's, headless and without the sandbox. Installed
 # browsers are skipped, so this is quick after the first run. A CI runner also lacks the browser's
-# system libraries, which `--with-deps` installs.
+# system libraries, which `--with-deps` installs. It runs in `packages/flaneur`, whose locked
+# Playwright the tests use: the root has no `playwright` bin, so `bun x` there fetches the latest
+# release, whose Chromium build the locked one does not look for.
 step "🌐 Installing Chromium for Playwright..."
 if [ "$CI" = "true" ]; then
-    bun x playwright install --with-deps chromium
+    (cd packages/flaneur && bun x playwright install --with-deps chromium)
 else
-    bun x playwright install chromium
+    (cd packages/flaneur && bun x playwright install chromium)
 fi
