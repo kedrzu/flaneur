@@ -28,13 +28,6 @@ build run on this repository's copies, so they move when the nzyme pin moves, ne
 Nobody watches the run and it has no time budget. The machine sleeps outside Mon–Fri 08:00–20:00,
 so a run may span several days; never narrow the scope to finish sooner.
 
-## When the skill is done
-
-The owner wants this run to land itself. `git-workflow` lands only on the owner's request, and this
-file is that request, standing for every scheduled run. Once **publish** has the PR ready, merge it
-through `git-workflow` **land**: when its CI is green, or right away in a repository without CI, where every batch already passed the full
-`verify`. A red CI the run cannot fix leaves the PR open, and the final message says why.
-
 ## The final message
 
 Start it with one self-contained sentence of at most 220 characters: Paseo sends it to the owner's
