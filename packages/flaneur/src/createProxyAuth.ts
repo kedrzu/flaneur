@@ -68,7 +68,10 @@ export function createProxyAuth(params: CreateProxyAuthParams): ProxyAuth {
         }
         if (answered.has(requestId)) {
             answered.delete(requestId);
-            logger.warn('The proxy refused its login', { origin: challenge['origin'] });
+            const origin = challenge['origin'];
+            logger.warn('The proxy refused its login', {
+                origin: typeof origin === 'string' ? origin : undefined,
+            });
             return { response: 'CancelAuth' };
         }
         answered.add(requestId);

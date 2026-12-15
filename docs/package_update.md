@@ -1,6 +1,6 @@
 # Package Update Notes
 
-Last updated: 2026-12-07
+Last updated: 2026-12-15
 
 Read by every dependency update of this repository. The scheduled run updates only this repository's
 own workspaces (the root and `packages/*`); the `nzyme` submodule keeps its own notebook in
@@ -58,6 +58,15 @@ The root keeps `nx` as a `^` range; `nx migrate` writes an exact version.
 their lower bounds. To move the lockfile only: pin the exact version in each workspace that declares
 it, `bun install`, restore the manifests, `bun install` again, and compare the lockfile's keys before
 and after for a nested second copy.
+
+### playwright — together with nzyme's `@playwright/test`
+
+nzyme's `packages/trace` declares `@playwright/test`, which depends on `playwright` at its own exact
+version. Moving `playwright` alone leaves a nested second copy under `@playwright/test`. Move the
+locked `@playwright/test` to the same version in the same batch, with the procedure above, pinning it
+temporarily in `nzyme/packages/trace/package.json` and restoring that manifest. Before the tests, run
+`bun x playwright install chromium` from `packages/flaneur`, so the Chromium of the new version is
+there.
 
 ## Known Issues
 
