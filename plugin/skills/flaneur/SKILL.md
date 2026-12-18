@@ -16,11 +16,11 @@ endpoint, the only line it prints on stdout, and its PID to files:
 
 ```bash
 : > /tmp/flaneur.endpoint   # a stale endpoint from an earlier run must not count
-sh -c 'echo $$ > /tmp/flaneur.pid; exec npx -y flaneur > /tmp/flaneur.endpoint 2> /tmp/flaneur.log' &
+sh -c 'echo $$ > /tmp/flaneur.pid; exec npx -y flaneur@latest > /tmp/flaneur.endpoint 2> /tmp/flaneur.log' &
 until [ -s /tmp/flaneur.endpoint ]; do sleep 0.5; done
 ```
 
-Options go after `npx -y flaneur`, inside the quotes.
+Options go after `npx -y flaneur@latest`, inside the quotes.
 
 - **Codex** ends a command's background jobs when the command returns, `&` included: run the `sh -c '…'` line
   without `&`, as a long-running terminal session you leave open, and wait for the endpoint in the next command.
@@ -46,7 +46,7 @@ Options go after `npx -y flaneur`, inside the quotes.
 - **When `--chrome own` fails**, `/tmp/flaneur.log` says why. Not connected within 45 s: the flaneur extension is not
   installed or not running in their browser: tell the user to install it (the log gives the link) or turn it on in
   its extensions page, then start again. Installed and on, yet never connecting: flaneur did not find that browser;
-  ask the user to run `npx flaneur setup --browser-data <its user data folder>` once. Never search for it yourself.
+  ask the user to run `npx flaneur@latest setup --browser-data <its user data folder>` once. Never search for it yourself.
   "Another flaneur is already using your browser": stop the other one first. A protocol version mismatch names what to
   update. Never fall back to the separate profile silently: tell the user and ask.
 - Reuse one browser for the whole task; start a second only after the first exited (check `/tmp/flaneur.log`).
