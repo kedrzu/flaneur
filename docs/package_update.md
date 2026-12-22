@@ -1,6 +1,6 @@
 # Package Update Notes
 
-Last updated: 2026-12-15
+Last updated: 2026-12-22
 
 Read by every dependency update of this repository. The scheduled run updates only this repository's
 own workspaces (the root and `packages/*`); the `nzyme` submodule keeps its own notebook in
@@ -14,27 +14,24 @@ project's own procedures — how to collapse duplicate dependency trees, which b
 a restart. A version pinned outside the package manager and how to bump it goes in `UPDATES.md`,
 not here. One `###` per package. Remove an entry only when its constraint is gone.
 
-### @types/node — the version nzyme pins
+### @types/node — the version nzyme locks
 
-nzyme pins `@types/node` exactly in most of its packages. A different version here installs a second
-copy of Node's global declarations next to it, in programs that read nzyme's emitted `.d.ts`. Move
-`@types/node` in `packages/*` and the root only to the version nzyme pins, after nzyme moves.
+nzyme's packages declare `@types/node` as a range, and its root and `bun.lock` hold the version it is
+verified with. A different version here installs a second copy of Node's global declarations next to it,
+in programs that read nzyme's emitted `.d.ts`. Move `@types/node` in `packages/*` and the root only to
+the version in `nzyme/bun.lock`, after nzyme moves, and check that `bun.lock` keeps one copy.
 
-### @types/bun / bun-types / `packageManager` — one version, three places
+### @types/bun / `packageManager` — one version, three places
 
-The root `overrides` entry for `@types/bun`, the root `devDependencies` pin, `packageManager` (which CI
-reads through `bun-version-file`) and the patched `bun-types` (`patchedDependencies`,
-`patches/bun-types@<version>.patch`) move together, to the version nzyme's packages declare. The patch
-and how to re-create or drop it: `nzyme/docs/package_update.md` → "@types/bun / bun-types /
-`packageManager` — one version, three places". nzyme keeps a copy of the patch for the same version;
-when it is identical, `git mv` ours to the new name. Proof that the patch applied: the installed
-`node_modules/.bun/bun-types@<version>/node_modules/bun-types/test.d.ts` declares
-`rejects: PromiseMatchers<unknown>`.
+The root `overrides` entry for `@types/bun`, the root `devDependencies` pin and `packageManager` (which CI
+reads through `bun-version-file`) move together, to the version nzyme's root `package.json` declares, in
+the same commit as the nzyme pin: nzyme 0.26 does not compile against `bun-types` 1.4.5 (TS2345 on
+`Response` in `packages/fetch-utils`). `bun-types` needs no patch since 1.5.0.
 
 ### rollup — the root override is nzyme's wall
 
 The root `overrides` entry pins `rollup` to the last version nzyme's `packages/pulumi` compiles with.
-Move it only when nzyme lifts its `rollup 4.62.3 through 4.68.1` Known Issue.
+Move it only when nzyme lifts its `rollup 4.62.3 through …` Known Issue.
 
 ### nx — through `nx migrate`
 
@@ -67,6 +64,14 @@ locked `@playwright/test` to the same version in the same batch, with the proced
 temporarily in `nzyme/packages/trace/package.json` and restoring that manifest. Before the tests, run
 `bun x playwright install chromium` from `packages/flaneur`, so the Chromium of the new version is
 there.
+
+### connectOwnChrome.extension.test.ts — one test fails on the owner's Mac when its screen is locked
+
+Seen 2026-12-22 on a run started with the screen locked: `stock Playwright drives agent tabs` times out in
+`fill`, because the agent tab gets no `requestAnimationFrame` callbacks (0 in 2 s, also after
+`bringToFront()`). An unchanged `main` failed the same way, so no update caused it. The lock as the cause is
+an inference: the test was not run on that machine unlocked. CI runs the test on Linux and Windows; on this
+failure alone, check `main` the same way, then let CI decide.
 
 ## Known Issues
 

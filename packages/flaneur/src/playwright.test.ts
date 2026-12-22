@@ -481,7 +481,7 @@ function handlePage(request: IncomingMessage, response: ServerResponse) {
         : host.replace('127.0.0.1', 'localhost');
     switch (pathname) {
         case '/':
-            return sendHtml(
+            sendHtml(
                 response,
                 `<title>Home</title><h1>Home</h1>
                 <label>Name <input id="name"></label>
@@ -501,8 +501,9 @@ function handlePage(request: IncomingMessage, response: ServerResponse) {
                     ${DETECTOR_SCRIPT}
                 </script>`,
             );
+            return;
         case '/events':
-            return sendHtml(
+            sendHtml(
                 response,
                 `<title>Events</title><input id="field">
                 <button id="go" onclick="this.textContent = 'Went ' + document.getElementById('field').value">Go</button>
@@ -510,15 +511,19 @@ function handlePage(request: IncomingMessage, response: ServerResponse) {
                 <pre id="events"></pre>
                 <script>${EVENTS_SCRIPT}</script>`,
             );
+            return;
         case '/popup':
-            return sendHtml(response, '<title>Popup</title><h1>Popup</h1>');
+            sendHtml(response, '<title>Popup</title><h1>Popup</h1>');
+            return;
         case '/frame':
-            return sendHtml(response, `<button onclick="this.textContent = 'Clicked in frame'">Frame button</button>`);
+            sendHtml(response, `<button onclick="this.textContent = 'Clicked in frame'">Frame button</button>`);
+            return;
         case '/next':
-            return sendHtml(
+            sendHtml(
                 response,
                 `<title>Next</title><p id="marker">${host}</p><a href="http://${host.startsWith('localhost') ? host : otherHost}/next">Elsewhere</a>`,
             );
+            return;
         case '/api/data':
             response.writeHead(200, { 'content-type': 'text/plain' }).end('real data');
             return;
