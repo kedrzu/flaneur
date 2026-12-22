@@ -9,7 +9,7 @@ it raises each finding until the owner decides. One `###` per package with the f
 decided finding is raised again only when its situation changes; a `pending` one goes into every run
 report.
 
-2026-12-15: the registry `deprecated` check is clean again.
+2026-12-22: the registry `deprecated` check is clean again, as on 2026-12-15.
 
 2026-12-07: no direct dependency carries a registry `deprecated` flag, and every one published in the
 last three months except the finding below.
