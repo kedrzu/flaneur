@@ -84,7 +84,8 @@ async function connect(): Promise<void> {
         connecting = false;
     }
     if (generation !== settingsGeneration) {
-        return connect();
+        await connect();
+        return;
     }
     open(settings.scope);
     // Once a port is open the alarm finds it and does nothing; it retries after the port closes.
