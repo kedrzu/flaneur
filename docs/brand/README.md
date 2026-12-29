@@ -26,13 +26,16 @@ HiDPI screen, so every favicon, the ICO's 16 and 32 px and the root SVG, is the 
 
 |Role|Colours|
 |-|-|
-|Tile|`#FFFFFF` → `#FBE4EF` top to bottom, `#F0C9DC` hairline|
-|Figure and hat|`#E0368F` → `#A80F6A` top to bottom|
-|Crown top, hat band|`#E8529A`, `#F9CFE3`|
+|Tile|`#D92B87` → `#8E0A58` top to bottom|
+|Figure and hat on the tile|`#FFFFFF` → `#FCE3EF` top to bottom|
+|Crown top, hat band on the tile|`#F7BBD7`, `#C8237F`|
+|Hat with no tile (`hat.svg`)|`#E0368F` → `#A80F6A` top to bottom; crown top `#E8529A`, band `#F9CFE3`|
+|Social preview and store promo background|`#3A0C28` → `#1E0615` top to bottom|
 |Wordmark on light|`#C8237F` → `#A80F6A` top to bottom|
 |Wordmark on dark|`#FBE4EF` → `#F2B8D4` top to bottom|
 
-Gradients stay subtle: one hue, a slight shift in lightness.
+Gradients stay in one hue. The mark is light on a saturated tile, and the tile never sits on a pink background: use
+white or the dark plum above, so that both the tile and the figure stand out.
 
 ## Type
 
